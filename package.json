@@ -1,0 +1,19 @@
+{
+  "name": "hosted-openclaw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hosted OpenClaw: Gateway on Fly.io, Studio on Vercel, Convex for persistence, Composio for integrations",
+  "type": "module",
+  "scripts": {
+    "gateway:dev": "pnpm --filter openclaw gateway:watch",
+    "studio:dev": "pnpm --filter openclaw-studio dev",
+    "convex:dev": "pnpm --filter convex dev",
+    "convex:deploy": "pnpm --filter convex deploy",
+    "build:gateway": "pnpm --filter openclaw build",
+    "build:studio": "pnpm --filter openclaw-studio build"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.23.0"
+}

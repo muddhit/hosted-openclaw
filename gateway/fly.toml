@@ -1,0 +1,33 @@
+# Hosted OpenClaw Gateway - Fly.io deployment configuration
+# See https://fly.io/docs/reference/configuration/
+
+app = "hosted-openclaw-gateway"
+primary_region = "iad"
+
+[build]
+dockerfile = "Dockerfile.hosted"
+
+[env]
+NODE_ENV = "production"
+OPENCLAW_STATE_DIR = "/data"
+NODE_OPTIONS = "--max-old-space-size=1536"
+OPENCLAW_PREFER_PNPM = "1"
+
+[processes]
+app = "sh /app/entrypoint-hosted.sh"
+
+[http_service]
+internal_port = 3000
+force_https = true
+auto_stop_machines = false
+auto_start_machines = true
+min_machines_running = 1
+processes = ["app"]
+
+[[vm]]
+size = "shared-cpu-2x"
+memory = "2048mb"
+
+[mounts]
+source = "openclaw_data"
+destination = "/data"
